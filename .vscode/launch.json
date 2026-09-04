@@ -2,45 +2,49 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Web (next dev)",
+      "name": "Debug SST",
       "type": "node",
       "request": "launch",
-      "cwd": "${workspaceFolder}/apps/web",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
-      "envFile": "${workspaceFolder}/.env",
+      "runtimeExecutable": "${workspaceRoot}/node_modules/.bin/sst",
+      "runtimeArgs": ["dev", "--increase-timeout"],
       "console": "integratedTerminal",
-      "autoAttachChildProcesses": true,
-      "restart": true,
-      "sourceMaps": true
+      "skipFiles": ["<node_internals>/**"],
+      // sourceMapRenames helps with the loading spinner when debugging and viewing local variables
+      "sourceMapRenames": false,
+      "env": {
+        "AWS_PROFILE": "flo-ct-flo360"
+      }
     },
     {
-      "name": "WS (tsx watch)",
+      "name": "Debug Tests - Unit",
       "type": "node",
       "request": "launch",
-      "cwd": "${workspaceFolder}/apps/ws",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
-      "envFile": "${workspaceFolder}/.env",
+      "runtimeExecutable": "${workspaceRoot}/node_modules/.bin/sst",
+      "runtimeArgs": ["bind", "yarn", "\"jest\"", "\"--watch\"", "\"--config\"", "\"./jest.unit.config.cjs\"", "\"${input:scopeTestsFileName}\""],
       "console": "integratedTerminal",
-      "sourceMaps": true
+      "skipFiles": ["<node_internals>/**"],
+      "env": {
+        "AWS_PROFILE": "flo-ct-flo360"
+      },
     },
     {
-      "name": "Ingester (tsx watch)",
+      "name": "Debug Tests - E2E",
       "type": "node",
       "request": "launch",
-      "cwd": "${workspaceFolder}/apps/ingester",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
-      "envFile": "${workspaceFolder}/.env",
+      "runtimeExecutable": "${workspaceRoot}/node_modules/.bin/sst",
+      "runtimeArgs": ["bind", "yarn", "\"vitest\"", "\"--config\"", "\"./vitest.e2e.config.ts\"", "\"${input:scopeTestsFileName}\""],
       "console": "integratedTerminal",
-      "sourceMaps": true
-    }
+      "skipFiles": ["<node_internals>/**"],
+      "env": {
+        "AWS_PROFILE": "flo-ct-flo360"
+      },
+    },
   ],
-  "compounds": [
+  "inputs": [
     {
-      "name": "All apps",
-      "configurations": ["Web (next dev)", "WS (tsx watch)", "Ingester (tsx watch)"]
+      "id": "scopeTestsFileName",
+      "type": "promptString",
+      "description": "Partial file name to scope test debugging to. ex. arena. Leave blank to run all tests.",
     }
   ]
 }
