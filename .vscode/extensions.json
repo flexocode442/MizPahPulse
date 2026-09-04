@@ -1,14 +1,7 @@
 {
-  "recommendations": [
-    "esbenp.prettier-vscode",
-    "dbaeumer.vscode-eslint",
-    "bradlc.vscode-tailwindcss",
-    "prisma.prisma",
-    "rust-lang.rust-analyzer",
-    "ms-vscode.vscode-typescript-next",
-    "github.copilot",
-    "eamodio.gitlens",
-    "ms-azuretools.vscode-docker",
-    "yoavbls.pretty-ts-errors"
-  ]
+    "recommendations": [
+        "myml.vscode-markdown-plantuml-preview",
+        "esbenp.prettier-vscode",
+        "jebbs.plantuml"
+    ]
 }
